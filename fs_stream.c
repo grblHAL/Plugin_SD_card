@@ -513,7 +513,7 @@ FLASHMEM static void terminate_job (void *data)
     report_message("Job terminated due to connection change", Message_Info);
 }
 
-static bool check_input_stream (uint8_t c)
+ISR_CODE static bool ISR_FUNC(check_input_stream)(uint8_t c)
 {
     bool ok;
 
