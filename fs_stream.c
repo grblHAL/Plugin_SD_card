@@ -908,11 +908,11 @@ FLASHMEM static void onFsMount (const char *path, const vfs_t *vfs, vfs_st_mode_
 FLASHMEM void fs_stream_init (void)
 {
     PROGMEM static const sys_command_t sdcard_command_list[] = {
-        {"F", cmd_file_filtered, {}, {
+        {"F", cmd_file_filtered, { .noargs = On }, {
             .str = "list files, filtered"
          ASCII_EOL "$F=<filename> - run file"
         } },
-        {"F+", cmd_file_all, {}, { .str = "$F+ - list all files" } },
+        {"F+", cmd_file_all, { .noargs = On }, { .str = "$F+ - list all files" } },
         {"FR", cmd_rewind, { .noargs = On }, { .str = "enable rewind mode for next file to run" } },
     #if (FF_FS_READONLY == 0 && FF_FS_MINIMIZE == 0) || (FS_ENABLE & FS_LFS)
         {"FD", cmd_unlink, {}, { .str = "$FD=<filename> - delete file" } },
