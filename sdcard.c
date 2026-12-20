@@ -92,6 +92,8 @@ FLASHMEM static bool sdcard_mount (void)
 
     if(device.fs != NULL)
         fs_fatfs_mount("/", &device);
+    else if(is_mounted)
+        vfs_unmount(&device, "/"); // remount failed, do not leave a dead volume mounted
 
     return device.fs != NULL;
 }
@@ -126,6 +128,10 @@ static bool sdcard_unmount (void)
 
 FLASHMEM static status_code_t sd_cmd_mount (sys_state_t state, char *args)
 {
+    // Already mounted, nothing to do. Some senders (e.g. gSender) issue $FM before listing files.
+    if(device.fs)
+        return Status_OK;
+
     return sdcard_mount() ? Status_OK : Status_SDMountError;
 }
 
